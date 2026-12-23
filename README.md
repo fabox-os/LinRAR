@@ -4,7 +4,7 @@
 
 # LinRAR
 
-An archive manager for Linux. LinRAR is a port of [7-Zip]([https://7-zip.org](https://github.com/ip7z/7zip) to Rust, with a
+An archive manager for Linux. LinRAR is a port of [7-Zip](https://github.com/ip7z/7zip) to Rust, with a
 graphical window (`linrar`) and a `7z`-style command line (`linrar-cli`).
 
 ![LinRAR main window](screenshots/main-window.png)
