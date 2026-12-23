@@ -1,0 +1,18 @@
+[Desktop Entry]
+Type=Action
+Name=Extract Here
+Name[pt]=Extrair aqui
+Name[es]=Extraer aquí
+Name[fr]=Extraire ici
+Name[zh_CN]=解压到当前位置
+Name[ja]=ここに展開
+Name[ko]=여기에 풀기
+Name[nl]=Hier uitpakken
+Name[nb]=Pakk ut her
+Name[ru]=Извлечь сюда
+Icon=linrar
+Profiles=main;
+
+[X-Action-Profile main]
+MimeTypes=application/x-7z-compressed;application/zip;application/x-tar;application/x-compressed-tar;application/x-bzip-compressed-tar;application/x-bzip2-compressed-tar;application/x-xz-compressed-tar;application/x-zstd-compressed-tar;application/gzip;application/x-bzip;application/x-bzip2;application/x-xz;application/zstd;application/x-lzma;application/x-compress;application/vnd.ms-cab-compressed;application/vnd.rar;application/x-rar;application/x-cpio;application/x-iso9660-image;application/x-cd-image;application/x-arj;application/x-lha;application/x-lzh-compressed;application/x-rpm;application/vnd.debian.binary-package;application/x-archive;application/java-archive;application/x-ms-wim;application/vnd.squashfs;
+Exec=linrar --extract-here -- %F

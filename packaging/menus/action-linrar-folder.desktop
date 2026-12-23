@@ -1,0 +1,18 @@
+[Desktop Entry]
+Type=Action
+Name=Extract to a new folder
+Name[pt]=Extrair para uma nova pasta
+Name[es]=Extraer en una carpeta nueva
+Name[fr]=Extraire dans un nouveau dossier
+Name[zh_CN]=解压到新文件夹
+Name[ja]=新しいフォルダーに展開
+Name[ko]=새 폴더에 풀기
+Name[nl]=Uitpakken naar een nieuwe map
+Name[nb]=Pakk ut til ny mappe
+Name[ru]=Извлечь в новую папку
+Icon=linrar
+Profiles=main;
+
+[X-Action-Profile main]
+MimeTypes=application/x-7z-compressed;application/zip;application/x-tar;application/x-compressed-tar;application/x-bzip-compressed-tar;application/x-bzip2-compressed-tar;application/x-xz-compressed-tar;application/x-zstd-compressed-tar;application/gzip;application/x-bzip;application/x-bzip2;application/x-xz;application/zstd;application/x-lzma;application/x-compress;application/vnd.ms-cab-compressed;application/vnd.rar;application/x-rar;application/x-cpio;application/x-iso9660-image;application/x-cd-image;application/x-arj;application/x-lha;application/x-lzh-compressed;application/x-rpm;application/vnd.debian.binary-package;application/x-archive;application/java-archive;application/x-ms-wim;application/vnd.squashfs;
+Exec=linrar --extract-to-folder -- %F

@@ -1,0 +1,21 @@
+[Desktop Entry]
+Type=Application
+Name=LinRAR
+GenericName=Archive Manager
+GenericName[pt]=Gestor de arquivos
+GenericName[es]=Gestor de archivos comprimidos
+GenericName[fr]=Gestionnaire d’archives
+GenericName[zh_CN]=压缩管理器
+GenericName[ja]=アーカイブマネージャー
+GenericName[ko]=압축 관리자
+GenericName[nl]=Archiefbeheer
+GenericName[nb]=Arkivbehandler
+GenericName[ru]=Архиватор
+Comment=Create, open and edit archives
+Exec=linrar %f
+Icon=linrar
+Terminal=false
+StartupWMClass=linrar
+Categories=Utility;Archiving;Compression;
+Keywords=archive;compress;extract;zip;7z;tar;rar;
+MimeType=application/x-7z-compressed;application/zip;application/x-tar;application/x-compressed-tar;application/x-bzip-compressed-tar;application/x-bzip2-compressed-tar;application/x-xz-compressed-tar;application/x-zstd-compressed-tar;application/gzip;application/x-bzip;application/x-bzip2;application/x-xz;application/zstd;application/x-lzma;application/x-compress;application/vnd.ms-cab-compressed;application/vnd.rar;application/x-rar;application/x-cpio;application/x-iso9660-image;application/x-cd-image;application/x-arj;application/x-lha;application/x-lzh-compressed;application/x-rpm;application/vnd.debian.binary-package;application/x-archive;application/java-archive;application/x-ms-wim;application/vnd.squashfs;

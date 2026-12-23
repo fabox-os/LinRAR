@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Menu
+Name=LinRAR
+Icon=linrar
+ItemsList=linrar-add;linrar-add7z;linrar-addzip;linrar-extract;linrar-here;linrar-folder;

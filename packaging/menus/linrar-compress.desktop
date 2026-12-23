@@ -1,0 +1,49 @@
+[Desktop Entry]
+Type=Service
+MimeType=all/all;
+X-KDE-ServiceTypes=KonqPopupMenu/Plugin
+X-KDE-Submenu=LinRAR
+X-KDE-Priority=TopLevel
+Actions=add;add7z;addzip;
+
+[Desktop Action add]
+Name=Add to archive…
+Name[pt]=Adicionar ao arquivo…
+Name[es]=Añadir a un archivo comprimido…
+Name[fr]=Ajouter à une archive…
+Name[zh_CN]=添加到压缩包…
+Name[ja]=アーカイブに追加…
+Name[ko]=압축 파일에 추가…
+Name[nl]=Aan archief toevoegen…
+Name[nb]=Legg til i arkiv…
+Name[ru]=Добавить в архив…
+Icon=linrar
+Exec=linrar --add -- %F
+
+[Desktop Action add7z]
+Name=Add to .7z archive
+Name[pt]=Adicionar a um arquivo .7z
+Name[es]=Añadir a un archivo .7z
+Name[fr]=Ajouter à une archive .7z
+Name[zh_CN]=添加到 .7z 压缩包
+Name[ja]=.7z に圧縮
+Name[ko]=.7z로 압축
+Name[nl]=Aan .7z-archief toevoegen
+Name[nb]=Legg til i .7z-arkiv
+Name[ru]=Добавить в архив .7z
+Icon=linrar
+Exec=linrar --add-7z -- %F
+
+[Desktop Action addzip]
+Name=Add to .zip archive
+Name[pt]=Adicionar a um arquivo .zip
+Name[es]=Añadir a un archivo .zip
+Name[fr]=Ajouter à une archive .zip
+Name[zh_CN]=添加到 .zip 压缩包
+Name[ja]=.zip に圧縮
+Name[ko]=.zip으로 압축
+Name[nl]=Aan .zip-archief toevoegen
+Name[nb]=Legg til i .zip-arkiv
+Name[ru]=Добавить в архив .zip
+Icon=linrar
+Exec=linrar --add-zip -- %F

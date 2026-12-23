@@ -1,0 +1,18 @@
+[Desktop Entry]
+Type=Action
+Name=Add to .zip archive
+Name[pt]=Adicionar a um arquivo .zip
+Name[es]=Añadir a un archivo .zip
+Name[fr]=Ajouter à une archive .zip
+Name[zh_CN]=添加到 .zip 压缩包
+Name[ja]=.zip に圧縮
+Name[ko]=.zip으로 압축
+Name[nl]=Aan .zip-archief toevoegen
+Name[nb]=Legg til i .zip-arkiv
+Name[ru]=Добавить в архив .zip
+Icon=linrar
+Profiles=main;
+
+[X-Action-Profile main]
+MimeTypes=all/all;
+Exec=linrar --add-zip -- %F

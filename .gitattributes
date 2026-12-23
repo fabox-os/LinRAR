@@ -1,0 +1,4 @@
+# GitHub's language chart lists what LinRAR is written in: Rust, Python and Shell.
+# A small C helper for building the packages and the manual pages are left out.
+packaging/compat/*.c linguist-detectable=false
+packaging/*.1 linguist-detectable=false

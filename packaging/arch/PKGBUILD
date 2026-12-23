@@ -1,0 +1,38 @@
+# Arch Linux package, built from this source tree:
+#   cd packaging/arch && makepkg -si
+# ../build-packages.sh uses it too, with programs it has already built.
+pkgname=linrar
+pkgver=1.0
+pkgrel=1
+pkgdesc="Archive manager, a Rust port of 7-Zip"
+arch=(x86_64 aarch64)
+# LinRAR's GPL, 7-Zip's LGPL, the unRAR licence for reading RAR archives, the fonts' OFL
+license=(GPL-3.0-or-later LGPL-2.1-or-later LicenseRef-unRAR OFL-1.1)
+url=https://github.com/fabox-os/LinRAR
+depends=(gcc-libs glibc libglvnd libxkbcommon libxkbcommon-x11 wayland libx11 libxcursor libxi libxrandr fontconfig)
+makedepends=(cargo)
+optdepends=(
+    'nautilus-python: right-click menu in GNOME Files'
+    'nemo-python: right-click menu in Nemo (Cinnamon)'
+    'python-caja: right-click menu in Caja (MATE)'
+    'noto-fonts-cjk: Chinese, Japanese and Korean text'
+    'xdg-utils: open files from inside an archive'
+    'xdg-desktop-portal: file pickers'
+)
+# the C libraries built into the programs do not survive Arch's link-time optimisation flags
+options=(!lto)
+
+# the source tree: two folders up from here
+_tree() { echo "${LINRAR_SOURCE:-$startdir/../..}"; }
+
+build() {
+    [ -n "${LINRAR_PREBUILT:-}" ] && return 0
+    cd "$(_tree)"
+    cargo build --release --locked --target-dir "$srcdir/target"
+}
+
+package() {
+    cd "$(_tree)"
+    DESTDIR="$pkgdir" PREFIX=/usr BUILD_DIR="${LINRAR_PREBUILT:-$srcdir/target/release}" packaging/install.sh
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/linrar/LICENSE"
+}

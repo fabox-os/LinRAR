@@ -1,0 +1,4 @@
+# build output
+/target/
+/dist/
+__pycache__/

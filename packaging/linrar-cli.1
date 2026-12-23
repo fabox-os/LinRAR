@@ -1,0 +1,16 @@
+.TH LINRAR-CLI 1 "" "LinRAR" "User Commands"
+.SH NAME
+linrar\-cli \- create, list, change and extract archives
+.SH SYNOPSIS
+.B linrar\-cli
+\fIcommand\fR [\fIswitches\fR] \fIarchive\fR [\fIfiles\fR]
+.SH DESCRIPTION
+Follows the 7z command line. Commands:
+.BR a " (add), " u " (update), " d " (delete), " rn " (rename), " l " (list), "
+.BR t " (test), " x " (extract with paths), " e " (extract flat), " h " (hash), "
+.BR b " (benchmark), " i " (formats)."
+Run it without arguments for the list of switches.
+.SH EXIT STATUS
+0 success, 1 warning, 2 error, 7 bad command line, 255 stopped.
+.SH SEE ALSO
+.BR linrar (1)
