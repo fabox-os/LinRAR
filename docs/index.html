@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinRAR — Right-click. Compressed.</title>
+<meta name="description" content="LinRAR is a free, open source archive manager for Linux. Create and edit 7z, zip and tar, open RAR, ISO and more. A port of 7-Zip to Rust.">
+<meta property="og:title" content="LinRAR — Right-click. Compressed.">
+<meta property="og:description" content="Archive manager for Linux with right-click menus, passwords, split volumes and ten languages.">
+<meta property="og:image" content="https://fabox-os.github.io/LinRAR/screenshots/main-window.png">
+<meta name="theme-color" content="#0f1016">
+<link rel="icon" href="logo.png">
+<style>
+/* the colours of LinRAR's own window (src/app/theme.rs) */
+:root{color-scheme:dark;--bg:#0f1016;--bar:#151823;--panel:#13141f;--tile:#1c2028;--tile2:#272c37;--line:#2b2e37;--line2:#3b3d47;--text:#eef0f5;--dim:#a9aab0;--accent:#6852d5;--hover:#7762e2;--lilac:#b0a0f6;--box:#504391;--green:#4fd1a5}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 "Noto Sans",Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:10;background:rgba(21,24,35,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:22px;height:58px}
+.logo{font-weight:700;display:flex;gap:8px;align-items:center;margin-right:auto}
+.hero-logo{width:168px;height:168px;filter:drop-shadow(0 12px 44px rgba(104,82,213,.55))}
+nav a.l{color:var(--dim);font-size:14px}nav a.l:hover{color:var(--text)}
+.btn{display:inline-flex;vertical-align:middle;min-height:44px;line-height:20px;gap:8px;align-items:center;padding:10px 18px;border-radius:9px;font-weight:600;font-size:15px;border:1px solid var(--line2);background:var(--tile)}
+.btn:hover{background:var(--tile2);border-color:var(--accent)}
+.btn.p{background:var(--accent);border-color:var(--accent);color:#fff}.btn.p:hover{background:var(--hover);border-color:var(--hover)}
+a:focus-visible{outline:2px solid var(--lilac);outline-offset:3px;border-radius:6px}
+.hero{text-align:center;padding:72px 0 40px;background:radial-gradient(ellipse at 50% 0,#2a2260 0,transparent 62%)}
+.badge{display:inline-flex;gap:10px;align-items:center;font-size:13px;color:var(--dim);border:1px solid var(--line);background:var(--tile);border-radius:999px;padding:6px 14px}
+.badge b{background:#2b2452;color:var(--lilac);padding:1px 8px;border-radius:5px;font-size:11px;letter-spacing:.06em}
+h1{font-size:clamp(44px,8vw,84px);line-height:1.04;margin:26px 0 20px;letter-spacing:-.03em}
+h1 span{display:block;background:linear-gradient(90deg,#d9d1ff,#b0a0f6 45%,#6852d5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:680px;margin:0 auto 30px;color:var(--dim);font-size:18px}.lead b{color:var(--text)}
+/* files drop in, the zipper closes, the archive is ready */
+.zipping{display:block;width:240px;max-width:100%;height:auto;margin:0 auto 14px;overflow:visible}
+.zipping .run{transform:translateY(30px);animation:zipper 5s ease-in-out infinite}
+.zipping .box{transform-box:fill-box;transform-origin:center;animation:squeeze 5s ease-in-out infinite}
+.zipping .tag{transform-box:fill-box;transform-origin:center;animation:tag 5s ease-out infinite}
+.zipping .file{opacity:0;transform-box:fill-box;transform-origin:center;animation:drop 5s ease-in infinite}
+.zipping .f1{--x:78px;--y:8px}.zipping .f2{--x:-78px;--y:8px;animation-delay:.4s}.zipping .f3{--x:78px;--y:-18px;animation-delay:.8s}
+@keyframes drop{0%{opacity:0;transform:none}5%{opacity:1}22%{opacity:1}28%,100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.3)}}
+@keyframes zipper{0%,40%{transform:translateY(102px)}66%,90%{transform:translateY(30px)}100%{transform:translateY(102px)}}
+@keyframes squeeze{0%,66%,78%,100%{transform:none}71%{transform:scale(.9,1.04)}}
+@keyframes tag{0%,66%{opacity:0;transform:scale(.3)}72%{opacity:1;transform:scale(1.18)}76%,90%{opacity:1;transform:none}96%,100%{opacity:0;transform:scale(.6)}}
+@media(prefers-reduced-motion:reduce){.zipping *{animation:none!important}html{scroll-behavior:auto}}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.chips{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin:26px 0 0;color:var(--dim);font-size:13px}
+.chips span:before{content:"• ";color:var(--lilac)}
+.shot{max-width:920px;margin:48px auto 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(104,82,213,.22)}
+.shot img{display:block;width:100%;height:auto}
+section{padding:80px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(28px,4vw,40px);margin:0 0 10px;letter-spacing:-.02em;line-height:1.2}
+.sub{color:var(--dim);max-width:660px;margin:0 0 36px}
+.sub a,.lead a{color:var(--lilac);text-decoration:underline}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;min-width:0}
+.card h3{margin:0 0 6px;font-size:17px;display:flex;align-items:center}.card p{margin:0;color:var(--dim);font-size:15px}
+.card em{font-style:normal;color:var(--lilac);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.shots{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:32px}
+.shots figure{margin:0;width:min(100%,361px)}
+.shots img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:0 20px 50px rgba(104,82,213,.18)}
+figcaption{color:var(--dim);font-size:14px;margin-top:10px;text-align:center}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.steps .card{counter-increment:s;position:relative;padding-top:52px}
+.steps .card:before{content:counter(s);position:absolute;top:16px;left:20px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center}
+.lim{max-width:760px;margin:0 0 24px;padding:0;list-style:none}
+.lim li{padding:6px 0 6px 28px;position:relative;color:var(--dim);font-size:15px}
+.lim li:before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:700}
+.eyebrow{color:var(--lilac);letter-spacing:.2em;font-size:12px;margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.big{font-size:clamp(34px,5vw,56px);margin-bottom:12px}
+.ic{width:22px;height:22px;flex:none;margin-right:10px;color:var(--lilac)}
+.dl{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.hot{border-color:var(--accent);box-shadow:0 0 0 1px rgba(104,82,213,.35) inset}
+.dc{display:flex;flex-direction:column;gap:12px}.dc p{flex:1}.one-btn .btn{width:100%;justify-content:center}
+pre{background:#0e0f15;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:13px;color:#e2ddfb;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;min-height:96px}
+pre .d{color:var(--lilac)}
+.warn{display:flex;gap:12px;align-items:flex-start;max-width:760px;margin:26px auto 0;padding:14px 18px;border:1px solid #3d3478;background:#17162b;border-radius:10px;color:#d6d0fa;text-align:left;font-size:14px}
+.warn .ic{margin:2px 0 0}.warn a{color:var(--lilac);text-decoration:underline}
+footer{border-top:1px solid var(--line);background:var(--bar);padding:34px 0;color:var(--dim);font-size:13px}
+footer p{margin:6px 0;max-width:780px}.frow{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.flinks{display:flex;gap:22px;flex-wrap:wrap}.flinks a:hover{color:var(--text)}.fine{margin-top:22px;font-size:12px}
+@media(max-width:760px){nav a.l{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><img src="logo.png" alt="" width="30" height="30">LinRAR</a>
+  <a class="l" href="#features">Features</a><a class="l" href="#screens">Screenshots</a>
+  <a class="l" href="#how">How it works</a><a class="l" href="#light">Under the hood</a><a class="l" href="#status">What's ready</a>
+  <a class="l" href="https://github.com/fabox-os/LinRAR">GitHub</a>
+  <a class="btn p" href="#download">Download</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <img class="hero-logo" src="logo-512.png" alt="LinRAR icon: stacked purple boxes closed by a zipper" width="168" height="168"><br><br>
+  <div class="badge"><b>v1.0</b> Open source · GPL-3.0 · Linux</div>
+  <h1>Right-click.<span>Compressed.</span></h1>
+  <svg class="zipping" viewBox="0 0 240 132" aria-hidden="true">
+    <defs><clipPath id="inside"><path d="M86 18h50l20 20v74a8 8 0 0 1-8 8H86a8 8 0 0 1-8-8V26a8 8 0 0 1 8-8z"/></clipPath></defs>
+    <g class="box">
+      <path d="M86 18h50l20 20v74a8 8 0 0 1-8 8H86a8 8 0 0 1-8-8V26a8 8 0 0 1 8-8z" fill="#504391"/>
+      <g fill="#e4dfff"><rect x="113" y="30" width="8" height="4" rx="1.5"/><rect x="119" y="33.5" width="8" height="4" rx="1.5"/><rect x="113" y="37" width="8" height="4" rx="1.5"/><rect x="119" y="40.5" width="8" height="4" rx="1.5"/><rect x="113" y="44" width="8" height="4" rx="1.5"/><rect x="119" y="47.5" width="8" height="4" rx="1.5"/><rect x="113" y="51" width="8" height="4" rx="1.5"/><rect x="119" y="54.5" width="8" height="4" rx="1.5"/><rect x="113" y="58" width="8" height="4" rx="1.5"/><rect x="119" y="61.5" width="8" height="4" rx="1.5"/><rect x="113" y="65" width="8" height="4" rx="1.5"/><rect x="119" y="68.5" width="8" height="4" rx="1.5"/><rect x="113" y="72" width="8" height="4" rx="1.5"/><rect x="119" y="75.5" width="8" height="4" rx="1.5"/><rect x="113" y="79" width="8" height="4" rx="1.5"/><rect x="119" y="82.5" width="8" height="4" rx="1.5"/><rect x="113" y="86" width="8" height="4" rx="1.5"/><rect x="119" y="89.5" width="8" height="4" rx="1.5"/><rect x="113" y="93" width="8" height="4" rx="1.5"/><rect x="119" y="96.5" width="8" height="4" rx="1.5"/></g>
+      <g clip-path="url(#inside)"><g class="run">
+        <rect x="104" y="-120" width="32" height="120" fill="#504391"/>
+        <path d="M120 2 92-84h56z" fill="#0e0f15"/>
+        <g fill="#e4dfff"><rect x="110.9" y="-7" width="8" height="4" rx="1.5"/><rect x="121.1" y="-3.5" width="8" height="4" rx="1.5"/><rect x="108.8" y="-14" width="8" height="4" rx="1.5"/><rect x="123.2" y="-10.5" width="8" height="4" rx="1.5"/><rect x="106.7" y="-21" width="8" height="4" rx="1.5"/><rect x="125.3" y="-17.5" width="8" height="4" rx="1.5"/><rect x="104.6" y="-28" width="8" height="4" rx="1.5"/><rect x="127.4" y="-24.5" width="8" height="4" rx="1.5"/><rect x="102.5" y="-35" width="8" height="4" rx="1.5"/><rect x="129.5" y="-31.5" width="8" height="4" rx="1.5"/><rect x="100.4" y="-42" width="8" height="4" rx="1.5"/><rect x="131.6" y="-38.5" width="8" height="4" rx="1.5"/><rect x="98.3" y="-49" width="8" height="4" rx="1.5"/><rect x="133.7" y="-45.5" width="8" height="4" rx="1.5"/><rect x="96.2" y="-56" width="8" height="4" rx="1.5"/><rect x="135.8" y="-52.5" width="8" height="4" rx="1.5"/><rect x="94.1" y="-63" width="8" height="4" rx="1.5"/><rect x="137.9" y="-59.5" width="8" height="4" rx="1.5"/><rect x="92" y="-70" width="8" height="4" rx="1.5"/><rect x="140" y="-66.5" width="8" height="4" rx="1.5"/><rect x="89.9" y="-77" width="8" height="4" rx="1.5"/><rect x="142.1" y="-73.5" width="8" height="4" rx="1.5"/></g>
+      </g></g>
+      <path d="M86 18h50l20 20v74a8 8 0 0 1-8 8H86a8 8 0 0 1-8-8V26a8 8 0 0 1 8-8z" fill="none" stroke="#b0a0f6" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M136 18v14a6 6 0 0 0 6 6h14" fill="none" stroke="#b0a0f6" stroke-width="3" stroke-linejoin="round"/>
+      <g class="run">
+        <rect x="110" y="-4" width="20" height="14" rx="4" fill="#e4dfff" stroke="#6852d5" stroke-width="1.5"/>
+        <path d="M117 8h6l2.5 17a3 3 0 0 1-3 3.500h-5a3 3 0 0 1-3-3.500z" fill="#e4dfff" stroke="#6852d5" stroke-width="1.5"/>
+        <rect x="117.500" y="19" width="5" height="5" rx="1.500" fill="#6852d5"/>
+      </g>
+    </g>
+    <g class="tag"><rect x="138" y="88" width="46" height="24" rx="7" fill="#6852d5" stroke="#b0a0f6" stroke-width="2"/><text x="161" y="105" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">.zip</text></g>
+    <g class="file f1"><path d="M32 36h13l7 7v19h-20z" fill="#eef0f5"/><path d="M45 36v7h7z" fill="#b0a0f6"/><path d="M36 48h12M36 53h12M36 58h8" stroke="#6852d5" stroke-width="2" stroke-linecap="round"/></g>
+    <g class="file f2"><path d="M188 36h13l7 7v19h-20z" fill="#eef0f5"/><path d="M201 36v7h7z" fill="#b0a0f6"/><path d="M192 48h12M192 53h12M192 58h8" stroke="#6852d5" stroke-width="2" stroke-linecap="round"/></g>
+    <g class="file f3"><path d="M32 62h13l7 7v19h-20z" fill="#eef0f5"/><path d="M45 62v7h7z" fill="#b0a0f6"/><path d="M36 74h12M36 79h12M36 84h8" stroke="#6852d5" stroke-width="2" stroke-linecap="round"/></g>
+  </svg>
+  <p class="lead">LinRAR is a <b>friendly archive manager</b> for Linux, a port of 7-Zip to Rust. Create and edit <b>7z, zip and tar</b>, open <b>RAR, ISO and more</b>, and pack your files straight from the right-click menu.</p>
+  <div class="cta">
+    <a class="btn p" href="#download">⬇ Download LinRAR</a>
+    <a class="btn" href="https://github.com/fabox-os/LinRAR">★ View on GitHub</a>
+  </div>
+  <div class="chips"><span>Linux</span><span>Written in Rust</span><span>10 languages</span><span>Free &amp; open source</span></div>
+  <div class="shot"><img src="screenshots/main-window.png" alt="The LinRAR window: a toolbar with Open, New, Add, Extract, Test and Delete above an area to drop an archive" width="1381" height="1020"></div>
+</div></header>
+
+<section id="features"><div class="wrap">
+  <h2>Features</h2>
+  <p class="sub">What you expect from 7-Zip, in a window made for the Linux desktop.</p>
+  <div class="grid">
+    <div class="card"><em>Create</em><h3>7z, zip and tar</h3><p>Pack files and folders, then add, delete and rename what is inside.</p></div>
+    <div class="card"><em>Open</em><h3>RAR, ISO and more</h3><p>Browse and extract RAR, CAB, ISO, WIM, disk images and many other formats.</p></div>
+    <div class="card"><em>Right-click</em><h3>From your file manager</h3><p>Add to an archive or extract it without opening the app first.</p></div>
+    <div class="card"><em>Security</em><h3>Passwords</h3><p>Encrypt 7z and zip archives, and hide the file names in 7z.</p></div>
+    <div class="card"><em>Volumes</em><h3>Split large archives</h3><p>Cut an archive into parts of the size you choose.</p></div>
+    <div class="card"><em>Compression</em><h3>Choose the method</h3><p>LZMA2, LZMA, PPMd, BZip2, Deflate, Zstandard, Brotli and LZ4, with filters for programs.</p></div>
+    <div class="card"><em>Edit</em><h3>Open and put back</h3><p>Open a file from inside an archive; LinRAR offers to save your changes back into it.</p></div>
+    <div class="card"><em>Check</em><h3>Test and hashes</h3><p>Verify an archive, and compute CRC32, MD5, SHA-1, SHA-256 or SHA-512.</p></div>
+    <div class="card"><em>Speed</em><h3>Benchmark</h3><p>Compare how fast each method packs and unpacks on your computer.</p></div>
+    <div class="card"><em>Drag and drop</em><h3>Drop it on the window</h3><p>Drop an archive to open it, or other files to make a new one.</p></div>
+    <div class="card"><em>Languages</em><h3>Ten languages</h3><p>English, Português, Español, Français, Nederlands, Norsk, 中文, 日本語, 한국어 and Русский.</p></div>
+    <div class="card"><em>Command line</em><h3>Scriptable too</h3><p><b>linrar-cli</b> takes 7z-style commands for your terminal and scripts.</p></div>
+  </div>
+</div></section>
+
+<section id="screens"><div class="wrap">
+  <h2>In the right-click menu</h2>
+  <p class="sub">Select files or folders, choose LinRAR, and pick how to pack them.</p>
+  <div class="shots">
+    <figure><img src="screenshots/right-click-menu.png" alt="The file manager's right-click menu with a LinRAR entry" width="361" height="600" loading="lazy"><figcaption>LinRAR in the right-click menu</figcaption></figure>
+    <figure><img src="screenshots/linrar-submenu.png" alt="The LinRAR submenu: Add to archive, Add to LinRAR.7z, Add to LinRAR.zip" width="343" height="188" loading="lazy"><figcaption>One click to .7z or .zip</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <h2>How it works</h2>
+  <p class="sub">From a folder full of files to one archive, and back again.</p>
+  <div class="steps">
+    <div class="card"><h3>Select</h3><p>Right-click your files or folders and choose LinRAR.</p></div>
+    <div class="card"><h3>Pack</h3><p>Go straight to .7z or .zip, or set format, level, password and volumes yourself.</p></div>
+    <div class="card"><h3>Browse</h3><p>Open an archive to look inside, test it, or change what it holds.</p></div>
+    <div class="card"><h3>Extract</h3><p>Unpack here or into its own folder. From the right-click menu nothing is overwritten.</p></div>
+  </div>
+</div></section>
+
+<section id="light"><div class="wrap">
+  <h2>Under the hood</h2>
+  <p class="sub">A Rust port of <a href="https://7-zip.org">7-Zip</a>, Igor Pavlov's file archiver.</p>
+  <div class="grid">
+    <div class="card"><h3>Native, not a web page</h3><p>Written in Rust with an egui window. No Electron and no web view.</p></div>
+    <div class="card"><h3>Careful with your files</h3><p>Extracting asks before replacing, and LinRAR asks before opening a program from an archive.</p></div>
+    <div class="card"><h3>Follows your desktop</h3><p>It picks up your desktop's language, and you can change it in the app.</p></div>
+    <div class="card"><h3>Many desktops</h3><p>Right-click menus for GNOME, Cinnamon, MATE, KDE Plasma, XFCE and LXQt.</p></div>
+  </div>
+</div></section>
+
+<section id="status"><div class="wrap">
+  <h2>Ready to unpack</h2>
+  <p class="sub">Version 1.0 is here, and this is only the beginning.</p>
+  <ul class="lim">
+    <li>The window and the command line for creating, extracting and testing</li>
+    <li>The right-click menu in GNOME Files</li>
+    <li>Packages for Debian, Fedora and Arch</li>
+    <li>Ten languages</li>
+  </ul>
+  <p class="sub">LinRAR has been run on Ubuntu with GNOME. The other desktop menus and distributions have not been tried on real systems yet, and not everything 7-Zip does is ported. Your feedback helps.</p>
+  <a class="btn" href="https://github.com/fabox-os/LinRAR/blob/main/file.md">What's done and left</a>
+  <a class="btn" href="https://github.com/fabox-os/LinRAR/issues">Share your feedback</a>
+</div></section>
+
+<section id="download"><div class="wrap" style="text-align:center">
+  <p class="eyebrow">DOWNLOAD</p>
+  <h2 class="big">Get LinRAR.</h2>
+  <p class="sub" style="margin:0 auto 40px">Free and open source. Download the package for your system, then install it as shown.</p>
+  <div class="grid dl" style="text-align:left">
+    <div class="card dc hot">
+      <h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 21 7.5v9L12 21l-9-4.500v-9zM3 7.500 12 12l9-4.500M12 12v9"/></svg>Debian &amp; Ubuntu</h3>
+      <p>Also Linux Mint and other Debian-based systems.</p>
+      <div class="one-btn"><a class="btn p" href="https://github.com/fabox-os/LinRAR/releases/download/1.0/linrar_1.0_amd64.deb">Download .deb</a></div>
+      <pre><span class="d">$</span> sudo apt install ./linrar_1.0_amd64.deb</pre></div>
+    <div class="card dc">
+      <h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 21 7.5v9L12 21l-9-4.500v-9zM3 7.500 12 12l9-4.500M12 12v9"/></svg>Fedora</h3>
+      <p>For Fedora and other RPM-based systems.</p>
+      <div class="one-btn"><a class="btn" href="https://github.com/fabox-os/LinRAR/releases/download/1.0/linrar-1.0-1.x86_64.rpm">Download .rpm</a></div>
+      <pre><span class="d">$</span> sudo dnf install ./linrar-1.0-1.x86_64.rpm</pre></div>
+    <div class="card dc">
+      <h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 21 7.5v9L12 21l-9-4.500v-9zM3 7.500 12 12l9-4.500M12 12v9"/></svg>Arch</h3>
+      <p>For Arch, Manjaro and EndeavourOS.</p>
+      <div class="one-btn"><a class="btn" href="https://github.com/fabox-os/LinRAR/releases/download/1.0/linrar-1.0-1-x86_64.pkg.tar.zst">Download .pkg.tar.zst</a></div>
+      <pre><span class="d">$</span> sudo pacman -U linrar-1.0-1-x86_64.pkg.tar.zst</pre></div>
+    <div class="card dc">
+      <h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>From source</h3>
+      <p>The script installs what is missing, builds and installs.</p>
+      <div class="one-btn"><a class="btn" href="https://github.com/fabox-os/LinRAR/blob/main/BUILDING.md">Build instructions →</a></div>
+      <pre><span class="d">$</span> git clone https://github.com/fabox-os/LinRAR
+<span class="d">$</span> LinRAR/packaging/install.sh</pre></div>
+  </div>
+  <div class="warn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3zM12 10v5M12 18v.5"/></svg><span>Packages are for 64-bit Intel and AMD with glibc 2.39 or newer, such as Ubuntu 24.04, Fedora 40 or a current Arch. Checksums are on the <a href="https://github.com/fabox-os/LinRAR/releases/latest">Releases page</a>.</span></div>
+</div></section>
+
+<section><div class="wrap" style="text-align:center">
+  <p class="eyebrow">OPEN SOURCE</p>
+  <h2 class="big">Built in the open.</h2>
+  <p class="sub" style="margin:0 auto 28px">Issues and pull requests are welcome.</p>
+  <div class="cta">
+    <a class="btn p" href="https://github.com/fabox-os/LinRAR">Star on GitHub</a>
+    <a class="btn" href="https://github.com/fabox-os/LinRAR/issues">Report an issue</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="frow">
+    <div><a class="logo" href="#top"><img src="logo.png" alt="" width="30" height="30">LinRAR</a>
+      <p>Free and open source software, GPL-3.0. A port of 7-Zip, which is under the GNU LGPL; RAR reading uses the unRAR source under its own licence.</p></div>
+    <div class="flinks"><a href="https://github.com/fabox-os/LinRAR">GitHub</a><a href="https://github.com/fabox-os/LinRAR/releases">Releases</a><a href="https://github.com/fabox-os/LinRAR/blob/main/BUILDING.md">Guide</a><a href="https://github.com/fabox-os/LinRAR/blob/main/LICENSE">Licence</a></div>
+  </div>
+  <p class="fine">LinRAR is an independent project. It is not affiliated with, sponsored by or endorsed by 7-Zip, WinRAR or win.rar GmbH. Their names and trademarks belong to their owners and are used only to say what LinRAR works with.</p>
+</div></footer>
+</body>
+</html>
