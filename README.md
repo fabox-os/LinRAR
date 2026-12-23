@@ -4,6 +4,24 @@
 
 # LinRAR
 
+<p align="center">
+  <a href="https://github.com/fabox-os/LinRAR/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/fabox-os/LinRAR/ci.yml?branch=main&label=CI&logo=github" alt="CI status"></a>
+  <a href="https://github.com/fabox-os/LinRAR/releases/latest"><img src="https://img.shields.io/github/v/release/fabox-os/LinRAR?label=release&color=e8743b" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-0a7bbb" alt="License: GPL-3.0"></a>
+  <a href="#install"><img src="https://img.shields.io/badge/rust-1.96%2B-b7410e?logo=rust" alt="Rust 1.96 or newer"></a>
+  <a href="#platforms"><img src="https://img.shields.io/badge/platforms-Linux-555555" alt="Platform: Linux"></a>
+  <a href="#features"><img src="https://img.shields.io/badge/languages-10-3b4a7a" alt="10 languages"></a>
+</p>
+
+<p align="center">
+  <a href="https://fabox-os.github.io/LinRAR/">Website</a> •
+  <a href="https://github.com/fabox-os/LinRAR/releases/latest">Download</a> •
+  <a href="#features">Features</a> •
+  <a href="#platforms">Platforms</a> •
+  <a href="#install">Build from source</a> •
+  <a href="https://github.com/fabox-os/LinRAR/releases">Changelog</a>
+</p>
+
 An archive manager for Linux. LinRAR is a port of [7-Zip](https://github.com/ip7z/7zip) to Rust, with a
 graphical window (`linrar`) and a `7z`-style command line (`linrar-cli`).
 
@@ -30,6 +48,22 @@ Archives also get **Extract files…**, **Extract Here** and **Extract to "name/
   한국어, Nederlands, Norsk and Русский
 - Right-click menus for GNOME, Cinnamon, MATE, KDE Plasma, XFCE and LXQt
 
+## Platforms
+
+LinRAR runs on Linux only.
+
+| Desktop | File manager with the right-click menu |
+|---|---|
+| GNOME | Files (Nautilus) |
+| Cinnamon | Nemo |
+| MATE | Caja |
+| KDE Plasma | Dolphin |
+| XFCE | Thunar |
+| LXQt | PCManFM-Qt |
+
+The install script knows Debian/Ubuntu/Mint, Arch, Fedora and openSUSE. See [Status](#status) for
+what has been tried.
+
 ## Install
 
 From the source folder:
@@ -51,9 +85,10 @@ packaging/install.sh --uninstall
 
 ### Packages
 
-`packaging/build-packages.sh` builds a `.deb`, an `.rpm` and an Arch package into
-`dist/`. They need glibc 2.39 or newer (for example Ubuntu 24.04, Fedora 40 or a
-current Arch).
+Download a `.deb`, `.rpm` or Arch package from the
+[latest release](https://github.com/fabox-os/LinRAR/releases/latest), or build all three into
+`dist/` with `packaging/build-packages.sh`. They need glibc 2.39 or newer (for example
+Ubuntu 24.04, Fedora 40 or a current Arch).
 
 ```bash
 sudo apt install ./linrar_1.0_amd64.deb
