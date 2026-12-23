@@ -14,6 +14,10 @@
 </p>
 
 <p align="center">
+  <a href="https://www.opensourcealternatives.to"><img src="https://www.opensourcealternatives.to/badge-osa.svg" alt="As seen on Open Source Alternatives"></a>
+</p>
+
+<p align="center">
   <a href="https://fabox-os.github.io/LinRAR/">Website</a> •
   <a href="https://github.com/fabox-os/LinRAR/releases/latest">Download</a> •
   <a href="#features">Features</a> •
