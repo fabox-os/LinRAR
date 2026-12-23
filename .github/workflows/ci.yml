@@ -12,11 +12,19 @@ jobs:
   test:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Install system packages
         run: |
           sudo apt-get update
           sudo apt-get install -y libxkbcommon-x11-0 libegl1 libgl1 libvulkan1 mesa-vulkan-drivers fontconfig fonts-noto-cjk
+      # the tests compare with the real 7-Zip; Ubuntu's is too old for some formats
+      - name: Install 7-Zip 26.06
+        run: |
+          dir="$RUNNER_TEMP/7zip"
+          mkdir -p "$dir"
+          curl -fsSL https://github.com/ip7z/7zip/releases/download/26.06/7z2606-linux-x64.tar.xz | tar -xJ -C "$dir"
+          ln -s "$dir/7zz" "$dir/7z"
+          echo "$dir" >> "$GITHUB_PATH"
       - name: Install Rust
         run: |
           rustup toolchain install stable --profile minimal
